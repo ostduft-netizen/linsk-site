@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ostduft-netizen.github.io/linsk-site/sitemap.xml
