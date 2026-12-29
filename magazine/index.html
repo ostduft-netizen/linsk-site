@@ -1600,6 +1600,7 @@ function openArticle(id, keepScroll) {
   const a = ARTICLES.find(x => x.id === id);
   if (!a) return;
   activeView = { type: 'article', id };
+  if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   const d = a[currentLang];
   document.getElementById('home-view').style.display = 'none';
   document.getElementById('reader-view').style.display = 'block';
@@ -1652,6 +1653,7 @@ function openColumn(id, keepScroll) {
 
 function showHome() {
   activeView = { type: 'home', id: null };
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   document.getElementById('reader-view').style.display = 'none';
   document.getElementById('home-view').style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1690,6 +1692,17 @@ document.querySelectorAll('.lang-btn').forEach(b => {
   b.classList.toggle('active', b.dataset.lang === currentLang);
 });
 renderAll();
+function syncFromHash() {
+  const hid = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  if (!hid) {
+    if (activeView.type !== 'home') showHome();
+    return;
+  }
+  if (ARTICLES.some(x => x.id === hid)) openArticle(hid, false);
+  else if (COLUMNS.some(x => x.id === hid)) openColumn(hid, false);
+}
+window.addEventListener('hashchange', syncFromHash);
+syncFromHash();
 </script>
 </body>
 </html>

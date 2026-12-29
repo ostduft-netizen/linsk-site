@@ -1157,6 +1157,12 @@ footer {
   .eh-notice-btn { width: 100%; background: none; border: 0; padding: 18px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: left; cursor: pointer; font-family: inherit; color: #161922; font-size: 15px; font-weight: 600; }
   .eh-notice-btn:hover { color: #4f76f5; }
   .eh-notice-date { font-size: 12.5px; color: #8c93a5; font-weight: 400; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .eh-news-item { display: block; padding: 20px 0; text-decoration: none; color: inherit; }
+  .eh-news-item:hover .eh-news-title { color: #4f76f5; }
+  .eh-news-top { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .eh-news-title { font-size: 15.5px; font-weight: 700; color: #161922; line-height: 1.45; word-break: keep-all; transition: color 0.15s; }
+  .eh-news-excerpt { margin: 0 0 8px; font-size: 14px; line-height: 1.62; color: #52596b; word-break: keep-all; }
+  .eh-news-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12.5px; color: #8c93a5; font-variant-numeric: tabular-nums; }
   .eh-mag-aside { border-top: 1.5px solid #ff0fab; padding-top: 22px; }
   .eh-mag-title { font-family: 'Hahmlet', serif; font-size: 24px; font-weight: 700; color: #161922; margin: 0 0 10px; }
   .eh-mag-copy { font-size: 14.5px; line-height: 1.7; color: #52596b; margin: 0 0 22px; word-break: keep-all; }
@@ -1385,9 +1391,36 @@ footer {
             <p class="eh-sec-desc" style="font-size:13.5px;">외국인 유학생과 기관 담당자를 위한 한·영 병기 공식 발표 뉴스·브리프</p>
           </div>
           <ul class="eh-notice-list">
-            <li><a class="eh-notice-btn" style="text-decoration:none;" href="./magazine/" target="_blank" rel="noopener"><span>부산에 뿌리내린 유학 출신 인재들, 정착의 열쇠는 한국어·전략·정보력</span><span class="eh-notice-date">2026.12.23</span></a></li>
-            <li><a class="eh-notice-btn" style="text-decoration:none;" href="./magazine/" target="_blank" rel="noopener"><span>부산에 해양·무역·관광 공공기관 14곳 이전 발표</span><span class="eh-notice-date">2026.12.23</span></a></li>
-            <li><a class="eh-notice-btn" style="text-decoration:none;" href="./magazine/" target="_blank" rel="noopener"><span>외국인 (예비)창업가 네트워킹 및 OASIS 창업 지원 안내</span><span class="eh-notice-date">2026.12.10</span></a></li>
+            <li>
+              <a class="eh-news-item" href="./magazine/#news-06" target="_blank" rel="noopener">
+                <div class="eh-news-top">
+                  <span class="eh-news-title">2027년 1월 8일부터 외국인노동자 기초안전보건교육 의무화 확대 (E-7·F-2 등 8개 자격)</span>
+                  <span class="eh-notice-date">2026.12.29</span>
+                </div>
+                <p class="eh-news-excerpt">산업안전보건법 시행령 개정으로 E-7·F-2·F-4·F-5·F-6·H-1 등 신규 채용 외국인 근로자는 배치 전 3시간 온라인 교육을 이수해야 합니다.</p>
+                <div class="eh-news-meta"><span>뉴스 · 고용·안전</span><span>·</span><span>LINSK GLOBAL 편집국</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="eh-news-item" href="./magazine/#news-07" target="_blank" rel="noopener">
+                <div class="eh-news-top">
+                  <span class="eh-news-title">2027년 1월 1일부터 고용보험 가입 기준 개편: ‘월 60시간’ → ‘월 보수 80만원’</span>
+                  <span class="eh-notice-date">2026.12.29</span>
+                </div>
+                <p class="eh-news-excerpt">여러 곳에서 짧게 일하는 초단시간·복수 근로자의 보호 공백을 줄이기 위해 소득 기반 고용보험이 시행되며, 실업급여 보험료율은 2.0%로 조정됩니다.</p>
+                <div class="eh-news-meta"><span>뉴스 · 고용·보험</span><span>·</span><span>LINSK GLOBAL 편집국</span></div>
+              </a>
+            </li>
+            <li>
+              <a class="eh-news-item" href="./magazine/#news-01" target="_blank" rel="noopener">
+                <div class="eh-news-top">
+                  <span class="eh-news-title">부산에 뿌리내린 유학 출신 인재들, 정착의 열쇠는 한국어·전략·정보력</span>
+                  <span class="eh-notice-date">2026.12.23</span>
+                </div>
+                <p class="eh-news-excerpt">부산 지역 대학원 졸업 후 현지 기업에 취업한 외국인 청년 사례에서 공통 정착 요인 3가지가 확인됐습니다.</p>
+                <div class="eh-news-meta"><span>뉴스 · 정착</span><span>·</span><span>LINSK GLOBAL 편집국</span></div>
+              </a>
+            </li>
           </ul>
           <div style="margin-top:20px;">
             <a class="eh-cta-text" style="text-decoration:none;display:inline-block;" href="./magazine/" target="_blank" rel="noopener">언론사 홈페이지로 이동 ↗</a>
