@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LINSK GLOBAL — (주)린스크 인터넷신문</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --paper: #faf9f7;
+    --surface: #f4f4f6;
+    --ink: #181c28;
+    --ink-body: #363a47;
+    --ink-muted: #6b7280;
+    --line: #e5e7eb;
+    --line-dark: #181c28;
+    --accent: #ff0fab;
+    --accent-soft: #fff0f9;
+    --blue: #4f76f5;
+    --blue-soft: #eef2ff;
+    --serif: 'Hahmlet', Georgia, serif;
+    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+
+  .container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Newspaper Top Utility */
+  .util-bar {
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+  .util-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 0;
+    gap: 10px;
+  }
+  .util-left { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+  .util-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .util-link {
+    text-decoration: none;
+    color: var(--ink-body);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .util-link:hover { color: var(--blue); }
+  @media (max-width: 520px) {
+    .util-date-sep, .util-date { display: none; }
+    .util-link { font-size: 11.5px; }
+  }
+
+  /* KR | EN Language Switcher */
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: all 0.15s ease;
+    min-height: 26px;
+  }
+  .lang-btn.active {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* Masthead */
+  .masthead {
+    padding: 26px 0 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--line-dark);
+  }
+  .masthead-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .masthead-title {
+    font-family: var(--serif);
+    font-size: clamp(34px, 6.2vw, 54px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin: 0;
+    cursor: pointer;
+    color: var(--ink);
+  }
+  .masthead-title span { color: var(--blue); }
+  .masthead-sub {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Section Nav */
+  .sec-nav {
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    z-index: 40;
+  }
+  .sec-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+  }
+  .sec-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 6px 0;
+    min-width: 0;
+  }
+  .sec-tabs::-webkit-scrollbar { display: none; }
+  .sec-tab {
+    border: 0;
+    background: transparent;
+    color: var(--ink-body);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .sec-tab:hover { background: var(--surface); color: var(--ink); }
+  .sec-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px 4px 12px;
+    background: var(--surface);
+    min-width: 150px;
+  }
+  .search-wrap input {
+    border: 0;
+    background: transparent;
+    outline: none;
+    font-size: 12.5px;
+    width: 100%;
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  @media (max-width: 640px) { .search-wrap { display: none; } }
+
+  /* Ticker */
+  .ticker {
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .ticker-inner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .ticker-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .ticker-text {
+    color: var(--ink-body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Front Page Lead Grid */
+  .lead-section { padding: 28px 0 32px; border-bottom: 1px solid var(--line); }
+  .lead-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; } }
+
+  .lead-card { cursor: pointer; display: block; }
+  .lead-img {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .lead-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+  .lead-en-cover {
+    width: 100%;
+    background: #fff;
+    color: #181c28;
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+  }
+  .lead-en-hero { position: relative; background: #0f172a; }
+  .lead-en-hero img { width: 100%; height: auto; display: block; }
+  .lead-en-subbar {
+    background: #0f172a;
+    color: #cbd5e1;
+    font-size: 11px;
+    padding: 8px 18px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lead-en-subbar span:first-child { display: flex; align-items: center; gap: 7px; }
+  .lead-en-subbar span:first-child::before { content: ''; width: 14px; height: 2px; background: #ff0fab; display: inline-block; }
+  .lead-en-body { padding: 14px 18px 10px; display: grid; gap: 0; }
+  .lead-en-row {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef0f4;
+  }
+  .lead-en-row:last-child { border-bottom: 0; }
+  .lead-en-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .lead-en-num.pink { background: #ff0fab; }
+  .lead-en-num.blue { background: #0ea5e9; }
+  .lead-en-num.dark { background: #0f172a; }
+  .lead-en-kicker { font-size: 10px; letter-spacing: 0.08em; font-weight: 800; color: #0f172a; text-transform: uppercase; margin-bottom: 3px; }
+  .lead-en-kicker::before { content: '— '; color: #ff0fab; }
+  .lead-en-row h4 { margin: 0 0 3px; font-size: 14.5px; line-height: 1.3; font-weight: 800; color: #181c28; letter-spacing: -0.015em; }
+  .lead-en-row p { margin: 0 0 4px; font-size: 11.5px; line-height: 1.45; color: #64748b; }
+  .lead-en-date { font-size: 10.5px; color: #0ea5e9; font-weight: 600; }
+  .lead-en-date.pink { color: #ff0fab; }
+  .lead-en-date.dark { color: #475569; }
+  .lead-en-foot {
+    background: #0f172a;
+    color: #cbd5e1;
+    font-size: 10.5px;
+    padding: 9px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .lead-en-foot b { color: #fff; font-weight: 700; }
+  .lead-en-cover.compact .lead-en-body { padding: 10px 12px 6px; }
+  .lead-en-cover.compact .lead-en-row { grid-template-columns: 24px 1fr; gap: 8px; padding: 7px 0; }
+  .lead-en-cover.compact .lead-en-num { width: 24px; height: 24px; border-radius: 6px; font-size: 10px; }
+  .lead-en-cover.compact .lead-en-kicker { font-size: 8.5px; margin-bottom: 1px; }
+  .lead-en-cover.compact .lead-en-row h4 { font-size: 11px; margin: 0; }
+  .lead-en-cover.compact .lead-en-row p, .lead-en-cover.compact .lead-en-date { display: none; }
+  .lead-en-cover.compact .lead-en-subbar { font-size: 9px; padding: 6px 12px 8px; }
+  .lead-en-cover.compact .lead-en-foot { font-size: 9px; padding: 6px 12px; }
+  .lead-card:hover .lead-img img { transform: scale(1.02); }
+
+  .cat-pill {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 3px 9px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  .cat-pill.pink {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .cat-pill.dark {
+    color: #fff;
+    background: var(--ink);
+  }
+
+  .lead-title {
+    font-family: var(--serif);
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.02em;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+  .lead-excerpt {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-body);
+    margin: 0 0 10px;
+  }
+  .meta-line {
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  /* Side Interviews List */
+  .side-head {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line-dark);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .side-head span { color: var(--accent); font-size: 11px; }
+  .side-item {
+    display: grid;
+    grid-template-columns: 1fr 84px;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    align-items: center;
+  }
+  .side-item:last-child { border-bottom: 0; }
+  .side-item:hover .side-title { color: var(--blue); }
+  .side-thumb {
+    width: 84px;
+    aspect-ratio: 3/4;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .side-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .side-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .side-title {
+    font-family: var(--serif);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.38;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+
+  /* Dedicated Column Section */
+  .column-section {
+    background: var(--paper);
+    padding: 34px 0 38px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--line-dark);
+    padding-bottom: 10px;
+    margin-bottom: 22px;
+  }
+  .section-bar h2 {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .section-bar span { font-size: 12.5px; color: var(--ink-muted); }
+
+  .column-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .col-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .col-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+  .col-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+  }
+  .col-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+    color: var(--ink);
+  }
+  .col-quote {
+    font-size: 13.5px;
+    line-height: 1.62;
+    color: var(--ink-body);
+    margin: 0;
+    flex: 1;
+  }
+  .col-author {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .col-author b { color: var(--ink); font-weight: 700; }
+
+  /* Interview & News Grid */
+  .feed-section { padding: 34px 0 44px; }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 860px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .news-grid { grid-template-columns: 1fr; } }
+
+  .news-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  .news-card:hover .news-title { color: var(--blue); }
+  .news-img {
+    width: 100%;
+    aspect-ratio: 4/5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--surface);
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+  }
+  .news-img.portrait { aspect-ratio: 3/4; background: #fff; }
+  .news-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+  .news-typographic {
+    width: 100%;
+    aspect-ratio: 16/10;
+    border-radius: 10px;
+    background: #0f172a;
+    color: #fff;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    border: 1px solid var(--line);
+  }
+  .news-typographic.blue { background: #1e3a8a; }
+  .news-typographic.pink { background: #831843; }
+  .nt-tag { font-size: 10.5px; letter-spacing: 0.1em; font-weight: 800; color: #ff8ad4; text-transform: uppercase; }
+  .nt-head { font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.35; color: #fff; }
+  .nt-foot { font-size: 11px; color: rgba(255,255,255,0.72); display: flex; justify-content: space-between; }
+  .news-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .news-excerpt {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-body);
+    margin: 0 0 10px;
+    flex: 1;
+  }
+
+  /* Newsletter Band */
+  .nl-band { background: #181c28; color: #fff; padding: 36px 0; }
+  .nl-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .nl-title { font-family: var(--serif); font-size: 22px; font-weight: 700; margin: 0 0 6px; }
+  .nl-desc { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+  .nl-form { display: flex; gap: 8px; flex-wrap: wrap; }
+  .nl-form input {
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f1320;
+    color: #fff;
+    font-size: 13.5px;
+    min-width: 220px;
+    outline: none;
+  }
+  .btn-pink {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 8px;
+    border: 0;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* Article Reader View */
+  #reader-view { display: none; padding: 30px 0 54px; }
+  .reader-wrap { max-width: 760px; margin: 0 auto; }
+  .reader-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    background: var(--surface);
+    border: 0;
+    border-radius: 999px;
+    padding: 7px 14px;
+    cursor: pointer;
+    margin-bottom: 18px;
+  }
+  .reader-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 4vw, 33px);
+    font-weight: 700;
+    line-height: 1.32;
+    margin: 6px 0 14px;
+  }
+  .reader-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .reader-hero {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .reader-hero img { width: 100%; height: auto; display: block; }
+  .reader-body p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink-body);
+    margin: 0 0 18px;
+  }
+  .reader-list {
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .reader-list li {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-body);
+  }
+  .reader-list li b { display: block; color: var(--ink); font-family: var(--serif); font-size: 15.5px; margin-bottom: 4px; }
+  .reader-src { display: inline-block; margin-top: 6px; font-size: 12px; color: #6b7280; }
+
+  /* Newspaper Legal Footer */
+  .footer {
+    background: var(--surface);
+    border-top: 2px solid var(--line-dark);
+    padding: 32px 0 calc(40px + env(safe-area-inset-bottom));
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .footer-brand { font-family: var(--serif); font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .footer-brand span { color: var(--blue); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-legal b { color: var(--ink-body); font-weight: 600; }
+</style>
+</head>
+<body>
+
+  <div class="util-bar">
+    <div class="container util-inner">
+      <div class="util-left">
+        <span class="util-date" id="utilDate">2026년 12월 29일 (화)</span>
+        <span class="util-date-sep">·</span>
+        <span id="utilReg">부산, 아00723</span>
+      </div>
+      <div class="util-right">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button class="lang-btn active" data-lang="ko" onclick="setLang('ko')">KR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+        <a class="util-link" id="utilHomeLink" href="../">(주)린스크 홈페이지 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-eyebrow">Busan · Global · Interviews · Research</div>
+      <h1 class="masthead-title" onclick="showHome()">LINSK <span>GLOBAL</span></h1>
+      <div class="masthead-sub" id="mastheadSub">부산에서 세계로 — 유학생·여성 창업가·전문가·아트 작가 인터뷰 &amp; 로컬 매거진</div>
+    </div>
+  </header>
+
+  <nav class="sec-nav">
+    <div class="container sec-nav-inner">
+      <div class="sec-tabs" id="secTabs"></div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="기사·인터뷰 검색" aria-label="기사 검색" />
+      </div>
+    </div>
+  </nav>
+
+  <div class="ticker">
+    <div class="container ticker-inner">
+      <span class="ticker-badge" id="tickerBadge">최신 호</span>
+      <span class="ticker-text" id="tickerText"></span>
+    </div>
+  </div>
+
+  <!-- HOME FRONT PAGE -->
+  <main id="home-view">
+    <section class="lead-section">
+      <div class="container lead-grid">
+        <article class="lead-card" onclick="openArticle('brief-01')">
+          <div class="lead-img">
+            <img src="brief-01.png" alt="LINSK GLOBAL International Student Brief No. 1" />
+          </div>
+          <span class="cat-pill pink" id="leadBadge"></span>
+          <h2 class="lead-title" id="leadTitle"></h2>
+          <p class="lead-excerpt" id="leadExcerpt"></p>
+          <div class="meta-line" id="leadMeta"></div>
+        </article>
+
+        <div>
+          <div class="side-head">
+            <span id="sideHeadText" style="color:var(--ink);font-size:13px;">Busan 인터뷰 지면</span>
+            <span>ISSUE 01–03</span>
+          </div>
+          <div id="sideList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED COLUMN SECTION -->
+    <section class="column-section" id="columnSection">
+      <div class="container">
+        <div class="section-bar">
+          <h2 id="colHeading">칼럼 · OPINION</h2>
+          <span id="colSub">전문가·편집국 시선</span>
+        </div>
+        <div class="column-grid" id="columnGrid"></div>
+      </div>
+    </section>
+
+    <!-- ALL FEED SECTION -->
+    <section class="feed-section">
+      <div class="container">
+        <div class="section-bar">
+          <h2 id="feedHeading">인터뷰 &amp; 최신 기사</h2>
+          <span id="feedCount"></span>
+        </div>
+        <div class="news-grid" id="newsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARTICLE READER VIEW -->
+  <main id="reader-view">
+    <div class="container reader-wrap">
+      <button class="reader-back" id="readerBackTop" onclick="showHome()">← 기사 목록으로</button>
+      <div id="readerCat"></div>
+      <h1 class="reader-title" id="readerTitle"></h1>
+      <div class="reader-meta">
+        <span id="readerMetaLeft"></span>
+        <button class="btn-outline" id="copyLinkBtn" style="height:32px;font-size:12px;" onclick="copyDummyLink(this)"></button>
+      </div>
+      <div class="reader-hero"><img id="readerImg" src="" alt="" /></div>
+      <div class="reader-body" id="readerBody"></div>
+      <div id="readerLinks" style="display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;"></div>
+      <div style="margin-top:24px;">
+        <button class="btn-outline" id="readerBackBottom" onclick="showHome()"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- NEWSLETTER BAND -->
+  <section class="nl-band">
+    <div class="container nl-inner">
+      <div>
+        <h3 class="nl-title" id="nlTitle"></h3>
+        <p class="nl-desc" id="nlDesc"></p>
+      </div>
+      <form class="nl-form" onsubmit="handleSubscribe(event, this)">
+        <input id="nlInput" type="email" required />
+        <button class="btn-pink" id="nlBtn" type="submit"></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MANDATORY NEWSPAPER LEGAL FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-legal" id="footerLegal"></div>
+      <div id="footerRight" style="display:flex;flex-direction:column;justify-content:flex-end;gap:6px;"></div>
+    </div>
+  </footer>
+
+<script>
+const UI = {
+  ko: {
+    utilDate: '2026년 12월 29일 (화)',
+    utilReg: '부산, 아00723',
+    utilHome: '(주)린스크 홈페이지 ↗',
+    mastheadSub: '부산에서 세계로 — 유학생·여성 창업가·전문가·아트 작가 인터뷰 & 로컬 매거진',
+    searchPlaceholder: '기사·인터뷰 검색',
+    tickerBadge: '최신 호',
+    tickerHtml: '<strong>외국인 유학생 주요 이슈 제1호(2026.12.23)</strong> · 인터뷰 <strong>Issue 01 Jie · Issue 02 Niyatbek · Issue 03 Kitty</strong> 반영',
+    sideHead: 'Busan 인터뷰 지면',
+    colHeading: '칼럼 · OPINION',
+    colSub: '전문가·편집국 시선',
+    feedAllHeading: '인터뷰 & 최신 기사',
+    colListHeading: '칼럼 목록',
+    countSuffix: '건',
+    emptyMsg: '조건에 맞는 기사가 없습니다.',
+    backList: '← 기사 목록으로',
+    backOther: '← 다른 기사 보기',
+    copyLink: '링크 복사',
+    copied: '복사됨 ✓',
+    nlTitle: 'LINSK GLOBAL 뉴스레터 구독',
+    nlDesc: '부산의 글로벌 브리프, 유학생·여성 창업가·전문가 인터뷰를 이메일로 받아보세요.',
+    nlPlaceholder: '이메일 주소 입력',
+    nlBtn: '무료 구독하기',
+    nlDone: '구독 신청 메일 열림',
+    tabs: [
+      { cat: 'all', label: '전체' },
+      { cat: '브리프', label: '브리프' },
+      { cat: '뉴스', label: '뉴스' },
+      { cat: '인터뷰', label: '인터뷰' },
+      { cat: '칼럼', label: '칼럼' }
+    ],
+    footerLegal: `
+      <div class="footer-brand">LINSK <span>GLOBAL</span></div>
+      <div><b>제호</b> LINSK GLOBAL &nbsp;|&nbsp; <b>등록번호</b> 부산, 아00723 &nbsp;|&nbsp; <b>등록일</b> 2026년 12월</div>
+      <div><b>발행인·편집인</b> 남지혜 &nbsp;|&nbsp; <b>청소년보호책임자</b> 남지혜</div>
+      <div><b>발행소</b> 부산광역시 부산진구 동천로 116, 5층 502호 (47247) · 주식회사 린스크 (LINSK INC.)</div>
+      <div><b>제보·보도자료 문의</b> info@linsk.co.kr</div>`,
+    footerRight: `
+      <div>© 2026 (주)린스크 (LINSK INC.). All rights reserved.</div>`
+  },
+  en: {
+    utilDate: 'Tue, Dec 29, 2026',
+    utilReg: 'Reg. Busan, A-00723',
+    utilHome: 'LINSK INC. Home ↗',
+    mastheadSub: 'From Busan to the World — Interviews & Policy Briefs for International Students and Global Talent',
+    searchPlaceholder: 'Search briefs & interviews',
+    tickerBadge: 'LATEST',
+    tickerHtml: '<strong>International Student Brief No. 1 (2026.12.23)</strong> · Interviews: <strong>Issue 01 Jie · Issue 02 Niyatbek · Issue 03 Kitty</strong>',
+    sideHead: 'Busan Interviews',
+    colHeading: 'Opinion · Editorial',
+    colSub: 'Voices from the Editorial Desk',
+    feedAllHeading: 'Interviews & Latest Briefs',
+    colListHeading: 'Editorial Columns',
+    countSuffix: ' articles',
+    emptyMsg: 'No articles match your search.',
+    backList: '← Back to list',
+    backOther: '← Browse more stories',
+    copyLink: 'Copy link',
+    copied: 'Copied ✓',
+    nlTitle: 'Subscribe to LINSK GLOBAL',
+    nlDesc: 'Get weekly Korean visa/job updates for international students and Busan global interviews in English & Korean.',
+    nlPlaceholder: 'Enter your email address',
+    nlBtn: 'Subscribe Free',
+    nlDone: 'Subscription email opened',
+    tabs: [
+      { cat: 'all', label: 'All' },
+      { cat: '브리프', label: 'Briefs' },
+      { cat: '뉴스', label: 'News' },
+      { cat: '인터뷰', label: 'Interviews' },
+      { cat: '칼럼', label: 'Opinion' }
+    ],
+    footerLegal: `
+      <div class="footer-brand">LINSK <span>GLOBAL</span></div>
+      <div><b>Title</b> LINSK GLOBAL &nbsp;|&nbsp; <b>Registration</b> Busan, A-00723 &nbsp;|&nbsp; <b>Registered</b> Dec 2026</div>
+      <div><b>Publisher &amp; Editor</b> Jihye Nam &nbsp;|&nbsp; <b>Youth Protection Officer</b> Jihye Nam</div>
+      <div><b>Office</b> 5F, Unit 502, 116 Dongcheon-ro, Busanjin-gu, Busan (47247) · LINSK INC.</div>
+      <div><b>Inquiries &amp; Press</b> info@linsk.co.kr</div>`,
+    footerRight: `
+      <div>© 2026 LINSK INC. All rights reserved.</div>`
+  }
+};
+
+const COLUMNS = [
+  {
+    id: 'col-01',
+    date: '2026.11.30',
+    source: 'https://books.linsk.co.kr/magazine/',
+    ko: {
+      kicker: '편집장 노트 · ISSUE 01',
+      title: '이름표 이전의 시간',
+      quote: '“비자는 Jie가 쌓아 올린 것들에 마지막으로 붙은 이름표였다. 이 매거진은 이름표 이전의 시간을 기록한다.”',
+      author: '남지혜 박사',
+      role: '발행인·편집장',
+      linkLabel: '원문 페이지 보기 ↗',
+      body: [
+        '부산에 사는 외국인의 이야기를 들을 때마다 같은 것을 느낀다. 이 도시를 고른 이유는 저마다 다르지만, 남아 있는 이유는 놀랍도록 비슷하다. 바다와 사람, 그리고 자기 자리를 만들어 가는 시간이다.',
+        'Jie의 4년 반은 그 시간의 좋은 증거다. 어학당에서 시작해 대학원을 마쳤고, 대외활동에서 만난 사람들이 일자리가 되었다. 비자는 Jie가 쌓아 올린 것들에 마지막으로 붙은 이름표였다. 이 매거진은 이름표 이전의 시간을 기록한다.',
+        '당신의 부산도 들려주세요. 열 문항과 사진 네 장이면 충분합니다.'
+      ]
+    },
+    en: {
+      kicker: "Editor's Note · ISSUE 01",
+      title: 'The Time Before the Label',
+      quote: '“The visa was simply the final label attached to everything Jie had already built. This magazine records the time before the label.”',
+      author: 'Dr. Jihye Nam',
+      role: 'Publisher & Editor-in-Chief',
+      linkLabel: 'View original page ↗',
+      body: [
+        'Every time I listen to an international resident living in Busan, I notice the same thing. Everyone chose this city for a different reason, yet the reasons they stay are remarkably similar: the sea, the people, and the time spent carving out a place of their own.',
+        "Jie's four and a half years are clear proof of that. Starting at a language institute, finishing graduate school, and turning connections made through campus and city programs into a full-time job—the visa was simply the final label attached to everything Jie had already built. This magazine records the time before the label.",
+        'Share your Busan story with us too. Ten questions and four photos are all it takes.'
+      ]
+    }
+  }
+];
+
+const ARTICLES = [
+  {
+    id: 'brief-01',
+    cat: '브리프',
+    pink: true,
+    img: 'brief-01.png',
+    portrait: false,
+    date: '2026.12.23',
+    links: [{ labelKo: '웹진 원문 보기 ↗', labelEn: 'View original brief ↗', url: 'https://books.linsk.co.kr/magazine/' }],
+    ko: {
+      badge: '외국인 유학생 주요 이슈 · 제1호',
+      title: '외국인 유학생 정주·비자·취업, 이번 주 놓치면 안 될 5가지 변화',
+      excerpt: '정부·지자체·공공기관 공식 발표와 지역 현장 소식을 ‘핵심 팩트’와 ‘LINSK 시사점’으로 정리했습니다.',
+      author: 'LINSK GLOBAL 편집국 · 발행인 남지혜',
+      listItems: [
+        {
+          head: '01. 유학 출신 지역 정착 인재의 공통 조건: 한국어·전략·정보력',
+          fact: '<strong>핵심 팩트:</strong> 부산 지역 대학원 졸업 후 현지 기업에 취업한 외국인 청년 사례에서 한국어 능력, 환경 적응력, 채용·비자 정보 접근성이 주요 정착 요인으로 꼽혔습니다.',
+          take: '<strong>LINSK 시사점:</strong> 단순 어학 수업을 넘어 직무별 한국어와 지역 채용 정보 채널을 학기 중부터 연결하는 지원이 중요합니다.',
+          src: '출처 · 부산 지역 대학원 졸업·정착 사례 (2026.12)'
+        },
+        {
+          head: '02. 시간제 취업·구직비자(D-10), 한국어 요건 연계 개편 검토',
+          fact: '<strong>핵심 팩트:</strong> 법무부가 유학생 시간제 취업의 한국어 기준과 구직비자(D-10) 체류 기간을 연계하는 제도 개편을 검토 중입니다(시행 시점·세부 기준 미확정).',
+          take: '<strong>LINSK 시사점:</strong> TOPIK 등 공인 성적 확보 시점이 아르바이트·졸업 후 구직 일정 전체에 영향을 줄 수 있어 조기 준비가 필요합니다.',
+          src: '출처 · 법무부 제도 개편 검토 발표 (2026.12)'
+        },
+        {
+          head: '03. 부산 대학 현장 채용박람회 수요 확대 (기업 16곳·유학생 600명)',
+          fact: '<strong>핵심 팩트:</strong> 12월 7일 경성대학교 건학기념관에서 지역 기업 16곳과 외국인 유학생 600명이 참여한 채용 면접 및 비자 상담이 열렸습니다.',
+          take: '<strong>LINSK 시사점:</strong> 지역기업의 외국인 채용 수요와 유학생의 현장 상담 갈증이 함께 확인된 사례로, 대학·기관 간 상시 매칭 프로그램 확대가 기대됩니다.',
+          src: '출처 · 경성대학교 외국인 유학생 채용박람회 (2026.12.07)'
+        },
+        {
+          head: '04. 부산에 해양·무역·관광 공공기관 14곳 이전 발표',
+          fact: '<strong>핵심 팩트:</strong> 정부가 12월 23일 제2차 공공기관 지방이전 계획을 발표하며 해양공공기관 7곳과 KOTRA·KOICA 등 14개 기관의 부산 이전을 제시했습니다. 부산시는 청사·주거·교육 정착 지원 논의를 이어갈 예정입니다.',
+          take: '<strong>LINSK 시사점:</strong> 국제개발협력·무역·해양 분야 기관이 부산에 모이면 유학생·글로벌 인재의 현장 실습과 다국어 프로젝트 기회가 넓어질 가능성이 큽니다.',
+          src: '출처 · 정부 제2차 공공기관 지방이전 계획 (2026.12.23)'
+        },
+        {
+          head: '05. 외국인 (예비)창업가 네트워킹 및 OASIS 창업 지원 안내',
+          fact: '<strong>핵심 팩트:</strong> 12월 8일 부산유학생통합지원허브에서 부산글로벌도시재단과 부산기술창업투자원 주관 네트워킹 데이가 열려 창업이민 인재양성 프로그램 OASIS가 소개됐습니다.',
+          take: '<strong>LINSK 시사점:</strong> 취업 외에 국내 창업을 고민하는 유학생에게는 비자 요건과 연계된 공식 교육 과정을 미리 파악하는 것이 첫 단계입니다.',
+          src: '출처 · 부산광역시글로벌도시재단 공식 안내 (2026.12.10)'
+        }
+      ],
+      body: [
+        'LINSK GLOBAL 「외국인 유학생 주요 이슈」는 매주 정부·지자체·공공기관의 1차 공식 발표와 대학·기관 현장 소식을 선별해, 핵심 팩트와 유학생·지역기업 관점의 시사점을 정리합니다.'
+      ]
+    },
+    en: {
+      badge: 'International Student Brief · No. 1',
+      title: '5 Key Updates on Visas, Jobs & Living in Busan This Week',
+      excerpt: 'Verified updates from official Korean ministries, Busan city agencies, and universities—summarized with clear action points for students.',
+      author: 'LINSK GLOBAL Editorial Desk · Jihye Nam',
+      listItems: [
+        {
+          head: '01. What Helps Graduates Stay & Work in Busan',
+          fact: '<strong>Key Fact:</strong> Recent graduate settlement cases in Busan highlight three common factors behind landing a local job: Korean proficiency, workplace adaptability, and early access to visa/hiring information.',
+          take: '<strong>What It Means for You:</strong> Start building job-specific Korean and checking regional job boards before your final semester.',
+          src: 'Source · Busan graduate settlement case notes (Dec 2026)'
+        },
+        {
+          head: '02. Part-Time Work & D-10 Visa Korean Score Review',
+          fact: '<strong>Key Fact:</strong> The Ministry of Justice is reviewing reforms linking Korean language standards for student part-time work permits to D-10 job-seeker visa duration (effective date and exact rules not yet finalized).',
+          take: '<strong>What It Means for You:</strong> Take TOPIK early—your score may affect both semester part-time work hours and post-graduation D-10 planning.',
+          src: 'Source · Ministry of Justice policy review announcement (Dec 2026)'
+        },
+        {
+          head: '03. Strong Turnout at Busan Campus Job Fair (16 Companies · 600 Students)',
+          fact: '<strong>Key Fact:</strong> On Dec 7, Kyungsung University hosted on-site interviews and visa consultations connecting 16 local companies with 600 international students.',
+          take: '<strong>What It Means for You:</strong> Bring a printed Korean/English resume to campus job fairs—employers increasingly offer direct interview slots on site.',
+          src: 'Source · Kyungsung University International Student Job Fair (Dec 7, 2026)'
+        },
+        {
+          head: '04. 14 Public Agencies Announced to Relocate to Busan',
+          fact: '<strong>Key Fact:</strong> On Dec 23, the Korean government announced Phase 2 public-institution relocation plans proposing 14 agencies—including 7 maritime bodies, KOTRA, and KOICA—to move to Busan.',
+          take: '<strong>What It Means for You:</strong> Watch for expanded internships and multilingual project roles in trade, maritime, and global development sectors in Busan.',
+          src: 'Source · Korean Government Phase 2 Relocation Plan (Dec 23, 2026)'
+        },
+        {
+          head: '05. Startup Support & OASIS Visa Program Networking in Busan',
+          fact: '<strong>Key Fact:</strong> On Dec 8, Busan Global City Foundation and Busan Technology Startup Investment Agency introduced the OASIS startup-visa program at the Busan International Student Support Hub.',
+          take: '<strong>What It Means for You:</strong> Considering launching a business in Korea after graduation? Track official OASIS course schedules early to earn visa points.',
+          src: 'Source · Busan Global City Foundation official notice (Dec 10, 2026)'
+        }
+      ],
+      body: [
+        'Each week, LINSK GLOBAL selects first-hand official announcements from ministries, municipalities, public agencies, and universities—paired with practical Korean & English summaries for international students and global talent.'
+      ]
+    }
+  },
+  {
+    id: 'issue-01',
+    cat: '인터뷰',
+    pink: true,
+    img: 'jie-1-ko.jpg',
+    portrait: true,
+    date: '2026.11.30',
+    links: [
+      { labelKo: '국문 PDF (A4 4쪽) ↓', labelEn: 'Korean PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue01/Busan_Global_Issue01_Jie_KR.pdf' },
+      { labelKo: 'English PDF ↓', labelEn: 'English PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue01/Busan_Global_Issue01_Jie_EN.pdf' }
+    ],
+    ko: {
+      badge: 'ISSUE 01 · 대만',
+      title: '대만에서 부산으로, 바다를 닮은 4년 반 — Jie',
+      excerpt: '부산대학교 국제전문대학원 국제통상 전공, 현재 부산 관광·요트 산업 2년 차. F-2-7 우수인재 비자로 부산에 사는 Jie의 이야기.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '부산에 내려온 이유는 여행이었고, 남은 이유는 바다였습니다. 부산대학교 국제전문대학원(GSIS)에서 국제통상을 전공했고, 지금은 부산의 관광·요트 산업에서 일한 지 2년 차입니다.',
+        '유학 시절 부산시와 지역 공공기관이 주최하는 대외활동에 꾸준히 참여하며 넓힌 인맥이 지금의 직장으로 이어졌습니다. “모든 경험은 결국 성장해 나가는 과정이니까요.”',
+        '좋아하는 곳: 광안리 · 금정산 / 음식: 밀면 / 비자: F-2-7 우수인재'
+      ]
+    },
+    en: {
+      badge: 'ISSUE 01 · Taiwan',
+      title: 'From Taiwan to Busan: Four and a Half Years Shaped by the Sea — Jie',
+      excerpt: 'A PNU GSIS graduate now in year two in Busan’s tourism & yacht industry, living and working on an F-2-7 skilled talent visa.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        'A trip brought Jie to Busan; the sea is what made Jie stay. After earning a degree in International Trade at Pusan National University GSIS, Jie is now in year two working in Busan’s tourism and yacht industry.',
+        'By consistently joining city and public-agency programs during graduate school, Jie built the network that eventually led to a full-time career. “Every experience ends up being part of how you grow.”',
+        'Favorite spots: Gwangalli & Geumjeongsan / Food: Milmyeon / Visa: F-2-7 Skilled Talent'
+      ]
+    }
+  },
+  {
+    id: 'issue-02',
+    cat: '인터뷰',
+    pink: false,
+    img: 'niyatbek-1.jpg',
+    portrait: true,
+    date: '2026.12.07',
+    links: [
+      { labelKo: '국문 PDF (A4 4쪽) ↓', labelEn: 'Korean PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue02/Busan_Global_Issue02_Niyatbek.pdf' },
+      { labelKo: 'English PDF ↓', labelEn: 'English PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue02/Busan_Global_Issue02_Niyatbek_EN.pdf' }
+    ],
+    ko: {
+      badge: 'ISSUE 02 · 우즈베키스탄',
+      title: '우즈베키스탄에서 부산으로, 두 번째 고향이 된 4년 4개월 — Niyatbek',
+      excerpt: '영산대학교 호텔·관광경영 전공. 학업과 아르바이트를 함께 버티며 부산을 두 번째 고향으로 만든 니야트벡의 4년 4개월.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '부산에서 4년 4개월을 살았습니다. 영산대학교에서 호텔·관광경영을 공부하는 니야트벡은 부산을 공부하러 잠깐 머무는 도시가 아니라 두 번째 고향이라고 말합니다.',
+        '“부산은 제 두 번째 고향이 되었고, 제가 성장하는 데 아주 중요한 자리가 되었습니다.”',
+        '좋아하는 곳: 광안리 야경 / 음식: 돼지국밥 / 운동: 주 3회 / 인스타그램: @niyatbek04'
+      ]
+    },
+    en: {
+      badge: 'ISSUE 02 · Uzbekistan',
+      title: 'From Uzbekistan to Busan: A Second Home Built Over 4 Years — Niyatbek',
+      excerpt: 'Studying Hotel & Tourism Management at Youngsan University while balancing part-time work and life in Busan.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        'After 4 years and 4 months in Busan, Youngsan University Hotel & Tourism student Niyatbek no longer sees the city as a temporary study stop—it has become a second home.',
+        '“Busan became my second home, and a truly important place for my personal growth.”',
+        'Favorite spot: Gwangalli at night / Food: Dwaeji-gukbap / Routine: Gym 3×/week / Instagram: @niyatbek04'
+      ]
+    }
+  },
+  {
+    id: 'issue-03',
+    cat: '인터뷰',
+    pink: false,
+    img: 'kitty-1.jpg',
+    portrait: true,
+    date: '2026.12.07',
+    links: [
+      { labelKo: '국문 PDF (A4 4쪽) ↓', labelEn: 'Korean PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue03/Busan_Global_Issue03_Kitty.pdf' },
+      { labelKo: 'English PDF ↓', labelEn: 'English PDF (4p) ↓', url: 'https://books.linsk.co.kr/magazine/assets/issue03/Busan_Global_Issue03_Kitty_EN.pdf' }
+    ],
+    ko: {
+      badge: 'ISSUE 03 · 홍콩',
+      title: '홍콩에서 부산으로, 사계절을 배우는 시간 — Kitty',
+      excerpt: 'K-POP과 여행으로 인연을 맺어 국제통상 유학까지 결심한 키티. 사계절이 선명한 부산의 일상과 취업 준비 이야기.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '“처음에는 K-POP으로 한국을 알게 되었고, 막상 여행으로 와 보니 한국 경치도 아름답고 한국분도 친절하시고 전체적으로 문화도 좋아서 유학하러 왔어요.”',
+        '좋아하는 곳: 광안리대교 · 기장 / 전공: 국제통상 / 관심사: K-POP · 여행'
+      ]
+    },
+    en: {
+      badge: 'ISSUE 03 · Hong Kong',
+      title: 'From Hong Kong to Busan: Learning the Four Seasons — Kitty',
+      excerpt: 'Drawn by K-POP and travel, now majoring in International Trade and preparing for her career in Busan.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '“I first discovered Korea through K-POP. Once I visited as a traveler, I loved the scenery, the kindness of the people, and the culture—so I decided to come study here.”',
+        'Favorite spots: Gwangan Bridge & Gijang / Major: International Trade / Interests: K-POP · Travel'
+      ]
+    }
+  },
+  {
+    id: 'news-01',
+    cat: '뉴스',
+    pink: true,
+    tone: 'pink',
+    tag: 'CAREER · SETTLEMENT',
+    img: '',
+    portrait: false,
+    date: '2026.12.23',
+    links: [{ labelKo: '브리프 제1호 묶음 보기 →', labelEn: 'View Brief No. 1 →', action: "openArticle('brief-01')" }],
+    ko: {
+      badge: '뉴스 · 정착',
+      title: '부산에 뿌리내린 유학 출신 인재들, 정착의 열쇠는 한국어·전략·정보력',
+      excerpt: '부산 지역 대학원 졸업 후 현지 기업에 취업한 외국인 청년 사례에서 공통 정착 요인 3가지가 확인됐습니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '<strong>핵심 팩트:</strong> 부산 지역 대학원 졸업 후 현지 기업에 취업한 외국인 청년 사례에서 한국어 능력, 환경 적응력, 채용·비자 정보 접근성이 주요 정착 요인으로 꼽혔습니다.',
+        '<strong>LINSK 시사점:</strong> 단순 어학 수업을 넘어 직무별 한국어와 지역 채용 정보 채널을 학기 중부터 연결하는 지원이 중요합니다.',
+        '출처 · 부산 지역 대학원 졸업·정착 사례 (2026.12)'
+      ]
+    },
+    en: {
+      badge: 'News · Career',
+      title: 'What Helps International Graduates Stay & Work in Busan',
+      excerpt: 'Three shared factors stand out among international graduates who built careers at Busan firms.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '<strong>Key Fact:</strong> Recent graduate settlement cases in Busan highlight three common factors behind landing a local job: Korean proficiency, workplace adaptability, and early access to visa/hiring information.',
+        '<strong>What It Means for You:</strong> Start building job-specific Korean and checking regional job boards before your final semester.',
+        'Source · Busan graduate settlement case notes (Dec 2026)'
+      ]
+    }
+  },
+  {
+    id: 'news-02',
+    cat: '뉴스',
+    pink: false,
+    tone: 'blue',
+    tag: 'VISA · JOB',
+    img: '',
+    portrait: false,
+    date: '2026.12.03',
+    links: [{ labelKo: '브리프 제1호 묶음 보기 →', labelEn: 'View Brief No. 1 →', action: "openArticle('brief-01')" }],
+    ko: {
+      badge: '뉴스 · 비자',
+      title: '유학생 시간제 취업·구직비자(D-10), 한국어 요건 연계 개편 검토',
+      excerpt: '법무부가 시간제 취업 한국어 기준과 D-10 체류 기간을 연계하는 개편안을 검토 중입니다(시행 시점 미확정).',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '<strong>핵심 팩트:</strong> 법무부가 유학생 시간제 취업의 한국어 기준과 구직비자(D-10) 체류 기간을 연계하는 제도 개편을 검토 중입니다(시행 시점·세부 기준 미확정).',
+        '<strong>LINSK 시사점:</strong> TOPIK 등 공인 성적 확보 시점이 아르바이트·졸업 후 구직 일정 전체에 영향을 줄 수 있어 조기 준비가 필요합니다.',
+        '출처 · 법무부 제도 개편 검토 발표 (2026.12)'
+      ]
+    },
+    en: {
+      badge: 'News · Visa',
+      title: 'Part-Time Work & D-10 Visa Korean Score Review',
+      excerpt: 'MOJ is reviewing reforms linking Korean language standards for student part-time work to D-10 duration (date not yet finalized).',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '<strong>Key Fact:</strong> The Ministry of Justice is reviewing reforms linking Korean language standards for student part-time work permits to D-10 job-seeker visa duration (effective date and exact rules not yet finalized).',
+        '<strong>What It Means for You:</strong> Take TOPIK early—your score may affect both semester part-time work hours and post-graduation D-10 planning.',
+        'Source · Ministry of Justice policy review announcement (Dec 2026)'
+      ]
+    }
+  },
+  {
+    id: 'news-03',
+    cat: '뉴스',
+    pink: false,
+    tone: 'dark',
+    tag: 'CAMPUS · JOB FAIR',
+    img: '',
+    portrait: false,
+    date: '2026.12.07',
+    links: [{ labelKo: '브리프 제1호 묶음 보기 →', labelEn: 'View Brief No. 1 →', action: "openArticle('brief-01')" }],
+    ko: {
+      badge: '뉴스 · 캠퍼스',
+      title: '경성대 외국인 유학생 채용박람회에 지역 기업 16곳·유학생 600명 참여',
+      excerpt: '건학기념관에서 채용 면접과 비자 상담, 취업 컨설팅이 현장으로 진행됐습니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '<strong>핵심 팩트:</strong> 12월 7일 경성대학교 건학기념관에서 지역 기업 16곳과 외국인 유학생 600명이 참여한 채용 면접 및 비자 상담이 열렸습니다.',
+        '<strong>LINSK 시사점:</strong> 지역기업의 외국인 채용 수요와 유학생의 현장 상담 갈증이 함께 확인된 사례로, 대학·기관 간 상시 매칭 프로그램 확대가 기대됩니다.',
+        '출처 · 경성대학교 외국인 유학생 채용박람회 (2026.12.07)'
+      ]
+    },
+    en: {
+      badge: 'News · Campus',
+      title: 'Busan Campus Job Fair Connects 16 Local Firms with 600 Students',
+      excerpt: 'On-site interviews, visa counseling, and career coaching took place at Kyungsung University.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '<strong>Key Fact:</strong> On Dec 7, Kyungsung University hosted on-site interviews and visa consultations connecting 16 local companies with 600 international students.',
+        '<strong>What It Means for You:</strong> Bring a printed Korean/English resume to campus job fairs—employers increasingly offer direct interview slots on site.',
+        'Source · Kyungsung University International Student Job Fair (Dec 7, 2026)'
+      ]
+    }
+  },
+  {
+    id: 'news-04',
+    cat: '뉴스',
+    pink: false,
+    tone: 'blue',
+    tag: 'POLICY · BUSAN',
+    img: '',
+    portrait: false,
+    date: '2026.12.23',
+    links: [{ labelKo: '브리프 제1호 묶음 보기 →', labelEn: 'View Brief No. 1 →', action: "openArticle('brief-01')" }],
+    ko: {
+      badge: '뉴스 · 정책',
+      title: '부산에 해양·무역·관광 공공기관 14곳 이전 발표',
+      excerpt: '정부가 제2차 공공기관 지방이전 계획을 통해 해양공공기관 7곳과 KOTRA·KOICA 등의 부산 이전을 제시했습니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '<strong>핵심 팩트:</strong> 정부가 12월 23일 제2차 공공기관 지방이전 계획을 발표하며 해양공공기관 7곳과 KOTRA·KOICA 등 14개 기관의 부산 이전을 제시했습니다. 부산시는 청사·주거·교육 정착 지원 논의를 이어갈 예정입니다.',
+        '<strong>LINSK 시사점:</strong> 국제개발협력·무역·해양 분야 기관이 부산에 모이면 유학생·글로벌 인재의 현장 실습과 다국어 프로젝트 기회가 넓어질 가능성이 큽니다.',
+        '출처 · 정부 제2차 공공기관 지방이전 계획 (2026.12.23)'
+      ]
+    },
+    en: {
+      badge: 'News · Policy',
+      title: '14 Public Agencies Proposed to Relocate to Busan',
+      excerpt: 'Phase 2 relocation plan covers 7 maritime bodies, KOTRA, and KOICA.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '<strong>Key Fact:</strong> On Dec 23, the Korean government announced Phase 2 public-institution relocation plans proposing 14 agencies—including 7 maritime bodies, KOTRA, and KOICA—to move to Busan.',
+        '<strong>What It Means for You:</strong> Watch for expanded internships and multilingual project roles in trade, maritime, and global development sectors in Busan.',
+        'Source · Korean Government Phase 2 Relocation Plan (Dec 23, 2026)'
+      ]
+    }
+  },
+  {
+    id: 'news-05',
+    cat: '뉴스',
+    pink: false,
+    tone: 'dark',
+    tag: 'STARTUP · OASIS',
+    img: '',
+    portrait: false,
+    date: '2026.12.10',
+    links: [{ labelKo: '브리프 제1호 묶음 보기 →', labelEn: 'View Brief No. 1 →', action: "openArticle('brief-01')" }],
+    ko: {
+      badge: '뉴스 · 창업',
+      title: '외국인 (예비)창업가 네트워킹 및 OASIS 창업 지원 안내',
+      excerpt: '부산글로벌도시재단과 부산기술창업투자원 주관 네트워킹 데이에서 창업이민 프로그램 OASIS가 소개됐습니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '<strong>핵심 팩트:</strong> 12월 8일 부산유학생통합지원허브에서 부산글로벌도시재단과 부산기술창업투자원 주관 네트워킹 데이가 열려 창업이민 인재양성 프로그램 OASIS가 소개됐습니다.',
+        '<strong>LINSK 시사점:</strong> 취업 외에 국내 창업을 고민하는 유학생에게는 비자 요건과 연계된 공식 교육 과정을 미리 파악하는 것이 첫 단계입니다.',
+        '출처 · 부산광역시글로벌도시재단 공식 안내 (2026.12.10)'
+      ]
+    },
+    en: {
+      badge: 'News · Startup',
+      title: 'Startup Support & OASIS Visa Program Networking in Busan',
+      excerpt: 'Busan Global City Foundation & Startup Investment Agency introduced the OASIS startup-visa pathway.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        '<strong>Key Fact:</strong> On Dec 8, Busan Global City Foundation and Busan Technology Startup Investment Agency introduced the OASIS startup-visa program at the Busan International Student Support Hub.',
+        '<strong>What It Means for You:</strong> Considering launching a business in Korea after graduation? Track official OASIS course schedules early to earn visa points.',
+        'Source · Busan Global City Foundation official notice (Dec 10, 2026)'
+      ]
+    }
+  }
+];
+
+let currentLang = 'ko';
+try { currentLang = sessionStorage.getItem('linsk_mag_lang') || 'ko'; } catch (e) {}
+let currentCat = 'all';
+let currentQuery = '';
+let activeView = { type: 'home', id: null };
+
+function setLang(lang) {
+  currentLang = (lang === 'en') ? 'en' : 'ko';
+  try { sessionStorage.setItem('linsk_mag_lang', currentLang); } catch (e) {}
+  document.documentElement.lang = currentLang;
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.lang === currentLang);
+  });
+  renderAll();
+  if (activeView.type === 'article') openArticle(activeView.id, true);
+  else if (activeView.type === 'column') openColumn(activeView.id, true);
+}
+
+function getLeadVisualHtml(compact) {
+  if (currentLang === 'en') {
+    const cls = compact ? 'lead-en-cover compact' : 'lead-en-cover';
+    return `
+      <div class="${cls}">
+        <div class="lead-en-hero">
+          <img src="brief-01-hero-en.jpg" alt="LINSK GLOBAL Busan BEXCO night view" />
+          <div class="lead-en-subbar">
+            <span>Global Magazine Brief Connecting Busan &amp; the World</span>
+            <span style="opacity:.75;">PHOTO · BEXCO</span>
+          </div>
+        </div>
+        <div class="lead-en-body">
+          <div class="lead-en-row">
+            <div class="lead-en-num pink">01</div>
+            <div>
+              <div class="lead-en-kicker">Today's Cover</div>
+              <h4>What Helps Graduates Stay &amp; Work in Busan</h4>
+              <p>Stories of Vietnamese &amp; Uzbek graduates building careers at Busan firms</p>
+              <div class="lead-en-date pink">• 2026.12.23</div>
+            </div>
+          </div>
+          <div class="lead-en-row">
+            <div class="lead-en-num blue">02</div>
+            <div>
+              <div class="lead-en-kicker">Visa · Job</div>
+              <h4>Part-Time Work &amp; D-10 Visa Korean Score Review</h4>
+              <p>MOJ reviewing links between Korean proficiency and D-10 duration</p>
+              <div class="lead-en-date">• 2026.12.03</div>
+            </div>
+          </div>
+          <div class="lead-en-row">
+            <div class="lead-en-num dark">03</div>
+            <div>
+              <div class="lead-en-kicker">Campus</div>
+              <h4>Busan Campus Job Fair: 16 Companies · 600 Students</h4>
+              <p>On-site interviews, visa counseling &amp; career coaching at Kyungsung Univ.</p>
+              <div class="lead-en-date dark">• 2026.12.07</div>
+            </div>
+          </div>
+          <div class="lead-en-row">
+            <div class="lead-en-num blue">04</div>
+            <div>
+              <div class="lead-en-kicker">Policy</div>
+              <h4>14 Public Agencies Proposed to Relocate to Busan</h4>
+              <p>Phase 2 plan covering 7 maritime bodies, KOTRA &amp; KOICA</p>
+              <div class="lead-en-date">• 2026.12.23</div>
+            </div>
+          </div>
+          <div class="lead-en-row">
+            <div class="lead-en-num dark">05</div>
+            <div>
+              <div class="lead-en-kicker">Startup</div>
+              <h4>Startup Networking &amp; OASIS Visa Program Guide</h4>
+              <p>Hosted by Busan Global City Foundation &amp; Startup Investment Agency</p>
+              <div class="lead-en-date dark">• Busan Global City Foundation · 2026.12.10</div>
+            </div>
+          </div>
+        </div>
+        <div class="lead-en-foot"><span><b>LINSK GLOBAL</b> &nbsp;|&nbsp; @lalanam1211</span><span>Official sources only</span></div>
+      </div>`;
+  }
+  return '<img src="brief-01.png" alt="LINSK GLOBAL 외국인 유학생 주요 이슈 제1호" />';
+}
+
+function renderChrome() {
+  const t = UI[currentLang];
+  document.getElementById('utilDate').textContent = t.utilDate;
+  document.getElementById('utilReg').textContent = t.utilReg;
+  document.getElementById('utilHomeLink').textContent = t.utilHome;
+  document.getElementById('mastheadSub').textContent = t.mastheadSub;
+  document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+  document.getElementById('tickerBadge').textContent = t.tickerBadge;
+  document.getElementById('tickerText').innerHTML = t.tickerHtml;
+  document.getElementById('sideHeadText').textContent = t.sideHead;
+  document.getElementById('colHeading').textContent = t.colHeading;
+  document.getElementById('colSub').textContent = t.colSub;
+  document.getElementById('readerBackTop').textContent = t.backList;
+  document.getElementById('readerBackBottom').textContent = t.backOther;
+  document.getElementById('copyLinkBtn').textContent = t.copyLink;
+  document.getElementById('nlTitle').textContent = t.nlTitle;
+  document.getElementById('nlDesc').textContent = t.nlDesc;
+  document.getElementById('nlInput').placeholder = t.nlPlaceholder;
+  document.getElementById('nlBtn').textContent = t.nlBtn;
+  document.getElementById('footerLegal').innerHTML = t.footerLegal;
+  document.getElementById('footerRight').innerHTML = t.footerRight;
+
+  document.getElementById('secTabs').innerHTML = t.tabs.map(tab => `
+    <button class="sec-tab ${currentCat === tab.cat ? 'active' : ''}" data-cat="${tab.cat}" onclick="selectCat('${tab.cat}')">${tab.label}</button>
+  `).join('');
+
+  // Lead card (brief-01)
+  const lead = ARTICLES.find(a => a.id === 'brief-01');
+  const ld = lead[currentLang];
+  const leadImgBox = document.querySelector('.lead-img');
+  if (leadImgBox) leadImgBox.innerHTML = getLeadVisualHtml();
+  document.getElementById('leadBadge').textContent = ld.badge;
+  document.getElementById('leadTitle').textContent = ld.title;
+  document.getElementById('leadExcerpt').textContent = ld.excerpt;
+  document.getElementById('leadMeta').innerHTML = `<span>${ld.author}</span><span>·</span><span>${lead.date}</span>`;
+}
+
+function renderSide() {
+  document.getElementById('sideList').innerHTML = ARTICLES.filter(a => a.cat === '인터뷰').map(a => {
+    const d = a[currentLang];
+    return `
+      <article class="side-item" onclick="openArticle('${a.id}')">
+        <div>
+          <div class="side-cat">${d.badge}</div>
+          <h3 class="side-title">${d.title}</h3>
+          <div class="meta-line"><span>${a.date}</span></div>
+        </div>
+        <div class="side-thumb"><img src="${a.img}" alt="${d.title}" /></div>
+      </article>`;
+  }).join('');
+}
+
+function renderColumns() {
+  document.getElementById('columnGrid').innerHTML = COLUMNS.map(c => {
+    const d = c[currentLang];
+    return `
+      <article class="col-card" onclick="openColumn('${c.id}')">
+        <div class="col-kicker">${d.kicker}</div>
+        <h3 class="col-title">${d.title}</h3>
+        <p class="col-quote">${d.quote}</p>
+        <div class="col-author">
+          <span><b>${d.author}</b> · ${d.role}</span>
+          <span>${c.date}</span>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+function renderGrid() {
+  const t = UI[currentLang];
+  const leadSection = document.querySelector('.lead-section');
+  const colSection = document.getElementById('columnSection');
+  const feedSection = document.querySelector('.feed-section');
+  const q = currentQuery.trim().toLowerCase();
+  const isFront = (currentCat === 'all' && !q);
+
+  // Only show lead front-page section on 'All' with empty search
+  if (leadSection) leadSection.style.display = isFront ? 'block' : 'none';
+
+  if (currentCat === '칼럼' && !q) {
+    colSection.style.display = 'block';
+    if (feedSection) feedSection.style.display = 'none';
+    return;
+  }
+
+  colSection.style.display = isFront ? 'block' : 'none';
+  if (feedSection) feedSection.style.display = 'block';
+
+  const filtered = ARTICLES.filter(a => {
+    const d = a[currentLang];
+    const matchCat = currentCat === 'all' || a.cat === currentCat;
+    const matchQ = !q || d.title.toLowerCase().includes(q) || d.excerpt.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  const activeTab = t.tabs.find(x => x.cat === currentCat);
+  document.getElementById('feedHeading').textContent = currentCat === 'all' ? t.feedAllHeading : (activeTab ? activeTab.label : currentCat);
+  document.getElementById('feedCount').textContent = `${filtered.length}${t.countSuffix}`;
+
+  const grid = document.getElementById('newsGrid');
+  if (!filtered.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:36px 0;text-align:center;color:#6b7280;font-size:14px;">${t.emptyMsg}</div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(a => {
+    const d = a[currentLang];
+    let visual = '';
+    if (a.id === 'brief-01' && currentLang === 'en') {
+      visual = `<div class="news-img">${getLeadVisualHtml(true)}</div>`;
+    } else if (a.cat === '뉴스') {
+      visual = `
+        <div class="news-typographic ${a.tone || ''}">
+          <div class="nt-tag">${a.tag || 'LINSK NEWS'}</div>
+          <div class="nt-head">${d.title}</div>
+          <div class="nt-foot"><span>${d.badge}</span><span>${a.date}</span></div>
+        </div>`;
+    } else {
+      visual = `<div class="news-img ${a.portrait ? 'portrait' : ''}"><img src="${a.img}" alt="${d.title}" /></div>`;
+    }
+    return `
+      <article class="news-card" onclick="openArticle('${a.id}')">
+        ${visual}
+        <span class="cat-pill ${a.pink ? 'pink' : ''}" style="align-self:flex-start;">${d.badge}</span>
+        <h3 class="news-title">${d.title}</h3>
+        <p class="news-excerpt">${d.excerpt}</p>
+        <div class="meta-line"><span>${d.author}</span><span>·</span><span>${a.date}</span></div>
+      </article>`;
+  }).join('');
+}
+
+function renderAll() {
+  renderChrome();
+  renderSide();
+  renderColumns();
+  renderGrid();
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  showHome();
+  renderChrome();
+  renderGrid();
+}
+
+function openArticle(id, keepScroll) {
+  const a = ARTICLES.find(x => x.id === id);
+  if (!a) return;
+  activeView = { type: 'article', id };
+  const d = a[currentLang];
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('reader-view').style.display = 'block';
+  document.getElementById('readerCat').innerHTML = `<span class="cat-pill ${a.pink ? 'pink' : ''}">${d.badge}</span>`;
+  document.getElementById('readerTitle').textContent = d.title;
+  document.getElementById('readerMetaLeft').textContent = `${d.author} · ${a.date}`;
+  const hero = document.querySelector('.reader-hero');
+  if (a.id === 'brief-01' && currentLang === 'en') {
+    hero.style.display = 'block';
+    hero.innerHTML = getLeadVisualHtml(false);
+  } else if (a.img) {
+    hero.style.display = 'block';
+    hero.innerHTML = `<img id="readerImg" src="${a.img}" alt="${d.title}" />`;
+  } else {
+    hero.style.display = 'none';
+  }
+
+  let bodyHtml = '';
+  if (d.listItems) {
+    bodyHtml += '<ul class="reader-list">' + d.listItems.map(i =>
+      `<li><b>${i.head}</b>${i.fact}<br>${i.take}<br><span class="reader-src">${i.src}</span></li>`
+    ).join('') + '</ul>';
+  }
+  bodyHtml += d.body.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('readerBody').innerHTML = bodyHtml;
+
+  document.getElementById('readerLinks').innerHTML = (a.links || []).map(l => {
+    const lbl = currentLang === 'en' ? l.labelEn : l.labelKo;
+    if (l.action) return `<button class="btn-outline" onclick="${l.action}">${lbl}</button>`;
+    return `<a class="btn-outline" href="${l.url}" target="_blank" rel="noopener">${lbl}</a>`;
+  }).join('');
+  if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openColumn(id, keepScroll) {
+  const c = COLUMNS.find(x => x.id === id);
+  if (!c) return;
+  activeView = { type: 'column', id };
+  const d = c[currentLang];
+  document.getElementById('home-view').style.display = 'none';
+  document.getElementById('reader-view').style.display = 'block';
+  document.getElementById('readerCat').innerHTML = `<span class="cat-pill dark">${d.kicker}</span>`;
+  document.getElementById('readerTitle').textContent = d.title;
+  document.getElementById('readerMetaLeft').textContent = `${d.author} · ${d.role} · ${c.date}`;
+  document.querySelector('.reader-hero').style.display = 'none';
+  document.getElementById('readerBody').innerHTML = d.body.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('readerLinks').innerHTML = c.source
+    ? `<a class="btn-outline" href="${c.source}" target="_blank" rel="noopener">${d.linkLabel}</a>` : '';
+  if (!keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showHome() {
+  activeView = { type: 'home', id: null };
+  document.getElementById('reader-view').style.display = 'none';
+  document.getElementById('home-view').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyDummyLink(btn) {
+  const t = UI[currentLang];
+  try { if (navigator.clipboard) navigator.clipboard.writeText(window.location.href); } catch (e) {}
+  btn.textContent = t.copied;
+  setTimeout(() => btn.textContent = t.copyLink, 1500);
+}
+
+function handleSubscribe(e, form) {
+  e.preventDefault();
+  const email = document.getElementById('nlInput').value.trim();
+  const subject = currentLang === 'en' ? 'LINSK GLOBAL newsletter subscription' : 'LINSK GLOBAL 뉴스레터 구독 신청';
+  const body = (currentLang === 'en' ? 'Subscription email: ' : '구독 이메일: ') + email;
+  form.querySelector('button').textContent = UI[currentLang].nlDone;
+  window.location.href = 'mailto:info@linsk.co.kr?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentQuery = e.target.value;
+  showHome();
+  renderGrid();
+});
+
+// Also bind language buttons via addEventListener for reliability
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.addEventListener('click', () => setLang(b.dataset.lang));
+});
+
+// Initialize saved language state
+document.documentElement.lang = currentLang;
+document.querySelectorAll('.lang-btn').forEach(b => {
+  b.classList.toggle('active', b.dataset.lang === currentLang);
+});
+renderAll();
+</script>
+</body>
+</html>
