@@ -611,7 +611,8 @@ section {
 .eh-stage.playing {
   min-height: 0;
   aspect-ratio: 16 / 9;
-  max-height: 620px;
+  max-height: none;
+  background: #000;
 }
 .eh-stage.playing iframe {
   position: absolute;
@@ -619,6 +620,7 @@ section {
   width: 100%;
   height: 100%;
   border: 0;
+  display: block;
 }
 .play-circle {
   width: 48px;
@@ -985,7 +987,8 @@ footer {
   .eh-hero-media img { width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block; border-radius: 3px; }
   .eh-caption { margin-top: 10px; font-size: 12.5px; color: #7a8194; display: flex; justify-content: space-between; gap: 12px; }
 
-  .eh-stage { position: relative; width: 100%; min-height: 360px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #161922; cursor: pointer; }
+  .eh-stage-wrap { padding: 0 0 8px; }
+  .eh-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 600px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #161922; border-radius: 12px; cursor: pointer; }
   .eh-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.42; transition: opacity .25s ease, transform .35s ease; }
   .eh-stage:hover img { opacity: 0.54; transform: scale(1.02); }
   .eh-stage-inner { position: relative; z-index: 1; text-align: center; color: #fff; padding: 48px 20px; max-width: 680px; }
@@ -1163,14 +1166,18 @@ footer {
       </div>
     </section>
 
-    <div class="eh-stage" data-yt="19WoWo6jGWA" data-yt-title="LINSK 외국인유학생 페스타 스타트업 린스크 포럼 행사" role="button" tabindex="0" aria-label="LINSK 대표 영상 재생">
-      <img src="home-stage.jpg" alt="LINSK 주요 행사 무대 전경">
-      <div class="eh-stage-inner">
-        <div class="eh-play" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+    <div class="eh-stage-wrap">
+      <div class="container">
+        <div class="eh-stage" data-yt="19WoWo6jGWA" data-yt-title="LINSK 외국인유학생 페스타 스타트업 린스크 포럼 행사" role="button" tabindex="0" aria-label="LINSK 대표 영상 재생">
+          <img src="home-stage.jpg" alt="LINSK 주요 행사 무대 전경">
+          <div class="eh-stage-inner">
+            <div class="eh-play" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <div class="eh-stage-label">Showreel · Busanglobal</div>
+            <h2 class="eh-stage-title">LINSK 외국인유학생 페스타 · 포럼 현장</h2>
+          </div>
         </div>
-        <div class="eh-stage-label">Showreel · Busanglobal</div>
-        <h2 class="eh-stage-title">LINSK 외국인유학생 페스타 · 포럼 현장</h2>
       </div>
     </div>
 
