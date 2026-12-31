@@ -1472,14 +1472,14 @@ const ARTICLES = [
 ];
 
 let currentLang = 'ko';
-try { currentLang = sessionStorage.getItem('linsk_mag_lang') || 'ko'; } catch (e) {}
+try { currentLang = localStorage.getItem('linsk_lang') || sessionStorage.getItem('linsk_mag_lang') || 'ko'; } catch (e) {}
 let currentCat = 'all';
 let currentQuery = '';
 let activeView = { type: 'home', id: null };
 
 function setLang(lang) {
   currentLang = (lang === 'en') ? 'en' : 'ko';
-  try { sessionStorage.setItem('linsk_mag_lang', currentLang); } catch (e) {}
+  try { localStorage.setItem('linsk_lang', currentLang); sessionStorage.setItem('linsk_mag_lang', currentLang); } catch (e) {}
   document.documentElement.lang = currentLang;
   document.querySelectorAll('.lang-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.lang === currentLang);
