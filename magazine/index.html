@@ -563,7 +563,17 @@
   .news-typographic.blue { background: #1e3a8a; }
   .news-typographic.pink { background: #831843; }
   .nt-tag { font-size: 10.5px; letter-spacing: 0.1em; font-weight: 800; color: #ff8ad4; text-transform: uppercase; }
-  .nt-head { font-family: var(--serif); font-size: 16.5px; font-weight: 700; line-height: 1.35; color: #fff; }
+  .nt-head {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #fff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
   .nt-foot { font-size: 11px; color: rgba(255,255,255,0.72); display: flex; justify-content: space-between; }
   .news-title {
     font-family: var(--serif);
@@ -572,14 +582,24 @@
     line-height: 1.4;
     margin: 0 0 8px;
     color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.4em * 2);
   }
   .news-excerpt {
     font-size: 13.5px;
     line-height: 1.6;
     color: var(--ink-body);
-    margin: 0 0 10px;
-    flex: 1;
+    margin: 0 0 12px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: calc(1.6em * 2);
   }
+  .news-card .meta { margin-top: auto; }
 
   /* Newsletter Band */
   .nl-band { background: #181c28; color: #fff; padding: 36px 0; }
