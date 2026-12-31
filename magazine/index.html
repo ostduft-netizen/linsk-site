@@ -805,7 +805,7 @@
     </section>
 
     <!-- DEDICATED COLUMN SECTION -->
-    <section class="column-section" id="columnSection">
+    <section class="column-section" id="columnSection" style="display:none;">
       <div class="container">
         <div class="section-bar">
           <h2 id="colHeading">칼럼 · OPINION</h2>
@@ -881,7 +881,7 @@ const UI = {
     sideHead: 'Busan 인터뷰 지면',
     colHeading: '칼럼 · OPINION',
     colSub: '전문가·편집국 시선',
-    feedAllHeading: '최신 기사 & 인터뷰',
+    feedAllHeading: '린스크 글로벌 새소식',
     colListHeading: '칼럼 목록',
     countSuffix: '건',
     emptyMsg: '조건에 맞는 기사가 없습니다.',
@@ -921,7 +921,7 @@ const UI = {
     sideHead: 'Busan Interviews',
     colHeading: 'Opinion · Editorial',
     colSub: 'Voices from the Editorial Desk',
-    feedAllHeading: 'Latest News & Interviews',
+    feedAllHeading: 'LINSK GLOBAL Latest',
     colListHeading: 'Editorial Columns',
     countSuffix: ' articles',
     emptyMsg: 'No articles match your search.',
@@ -1644,7 +1644,7 @@ function renderGrid() {
     return;
   }
 
-  colSection.style.display = isFront ? 'block' : 'none';
+  colSection.style.display = 'none';
   if (feedSection) feedSection.style.display = 'block';
 
   const parseDateKey = s => (s || '').replace(/\D/g, '').padEnd(8, '0');
