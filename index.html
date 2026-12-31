@@ -2480,7 +2480,7 @@ footer {
       const en = I18N_EN[key];
       if (!en) continue;
       const m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
-      i18nText.push({ node: node, lead: m[1], trail: m[2], ko: raw, en: en });
+      i18nText.push({ node: node, lead: m[1], trail: m[3], ko: raw, en: en });
     }
     document.querySelectorAll('[placeholder],[aria-label],[alt],[title],[data-yt-title]').forEach(el => {
       I18N_ATTRS.forEach(attr => {
