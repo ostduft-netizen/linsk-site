@@ -1635,8 +1635,8 @@ function renderGrid() {
   const q = currentQuery.trim().toLowerCase();
   const isFront = (currentCat === 'all' && !q);
 
-  // Only show lead front-page section on 'All' with empty search
-  if (leadSection) leadSection.style.display = isFront ? 'block' : 'none';
+  // Hide lead front-page section per editorial direction; show only latest-first card grid
+  if (leadSection) leadSection.style.display = 'none';
 
   if (currentCat === '칼럼' && !q) {
     colSection.style.display = 'block';
