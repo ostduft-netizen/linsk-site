@@ -851,8 +851,8 @@
   <section class="nl-band">
     <div class="container nl-inner">
       <div>
-        <h3 class="nl-title" id="nlTitle"></h3>
-        <p class="nl-desc" id="nlDesc"></p>
+        <h3 class="nl-title" id="nlTitle" style="margin-bottom:0;"></h3>
+        <p class="nl-desc" id="nlDesc" style="display:none;"></p>
       </div>
       <form class="nl-form" onsubmit="handleSubscribe(event, this)">
         <input id="nlInput" type="email" required />
@@ -891,7 +891,7 @@ const UI = {
     copyLink: '링크 복사',
     copied: '복사됨 ✓',
     nlTitle: 'LINSK GLOBAL 뉴스레터 구독',
-    nlDesc: '부산의 글로벌 브리프, 유학생·여성 창업가·전문가 인터뷰를 이메일로 받아보세요.',
+    nlDesc: '',
     nlPlaceholder: '이메일 주소 입력',
     nlBtn: '무료 구독하기',
     nlDone: '구독 신청 메일 열림',
@@ -931,7 +931,7 @@ const UI = {
     copyLink: 'Copy link',
     copied: 'Copied ✓',
     nlTitle: 'Subscribe to LINSK GLOBAL',
-    nlDesc: 'Get weekly Korean visa/job updates for international students and Busan global interviews in English & Korean.',
+    nlDesc: '',
     nlPlaceholder: 'Enter your email address',
     nlBtn: 'Subscribe Free',
     nlDone: 'Subscription email opened',
