@@ -33,6 +33,11 @@
   "email": "info@linsk.co.kr"
 }
 </script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700;800&display=swap">
 <style>
   :root {
     --bg: #ffffff;
@@ -48,7 +53,7 @@
     --blue: #4f76f5;
     --blue-soft: #eef2ff;
     --serif: 'Hahmlet', Georgia, serif;
-    --sans: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    --sans: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -717,7 +722,7 @@
   <div class="util-bar">
     <div class="container util-inner">
       <div class="util-left">
-        <span class="util-date" id="utilDate">2026년 12월 29일 (화)</span>
+        <span class="util-date" id="utilDate">2026년 12월 30일 (수)</span>
         <span class="util-date-sep">·</span>
         <span id="utilReg">부산, 아00723</span>
       </div>
@@ -846,7 +851,7 @@
 <script>
 const UI = {
   ko: {
-    utilDate: '2026년 12월 29일 (화)',
+    utilDate: '2026년 12월 30일 (수)',
     utilReg: '부산, 아00723',
     utilHome: '(주)린스크 홈페이지 ↗',
     mastheadSub: '부산에서 세계로 — 유학생·여성 창업가·전문가·아트 작가 인터뷰 & 로컬 매거진',
@@ -878,7 +883,7 @@ const UI = {
     ],
     footerLegal: `
       <div class="footer-brand">LINSK <span>GLOBAL</span></div>
-      <div><b>제호</b> LINSK GLOBAL(린스크 글로벌) &nbsp;|&nbsp; <b>등록번호</b> 부산, 아00723 &nbsp;|&nbsp; <b>등록일</b> 2026년 12월 22일 &nbsp;|&nbsp; <b>발행일</b> 2026년 12월 29일</div>
+      <div><b>제호</b> LINSK GLOBAL(린스크 글로벌) &nbsp;|&nbsp; <b>등록번호</b> 부산, 아00723 &nbsp;|&nbsp; <b>등록일</b> 2026년 12월 22일 &nbsp;|&nbsp; <b>발행일</b> 2026년 12월 30일</div>
       <div><b>발행인</b> 주식회사 린스크 남지혜 &nbsp;|&nbsp; <b>편집인</b> 남지혜 &nbsp;|&nbsp; <b>청소년보호책임자</b> 남지혜</div>
       <div><b>발행소</b> 부산광역시 부산진구 동천로 116, 5층 502호 (전포동, 47247) &nbsp;|&nbsp; <b>전화번호</b> 070-8064-2632</div>
       <div><b>제보·보도자료 문의</b> info@linsk.co.kr</div>`,
@@ -886,7 +891,7 @@ const UI = {
       <div>© 2026 (주)린스크 (LINSK INC.). All rights reserved.</div>`
   },
   en: {
-    utilDate: 'Tue, Dec 29, 2026',
+    utilDate: 'Wed, Dec 30, 2026',
     utilReg: 'Reg. Busan, A-00723',
     utilHome: 'LINSK INC. Home ↗',
     mastheadSub: 'From Busan to the World — Interviews & Policy Briefs for International Students and Global Talent',
@@ -918,7 +923,7 @@ const UI = {
     ],
     footerLegal: `
       <div class="footer-brand">LINSK <span>GLOBAL</span></div>
-      <div><b>Title</b> LINSK GLOBAL &nbsp;|&nbsp; <b>Registration</b> Busan, A-00723 &nbsp;|&nbsp; <b>Registered</b> Dec 22, 2026 &nbsp;|&nbsp; <b>Published</b> Dec 29, 2026</div>
+      <div><b>Title</b> LINSK GLOBAL &nbsp;|&nbsp; <b>Registration</b> Busan, A-00723 &nbsp;|&nbsp; <b>Registered</b> Dec 22, 2026 &nbsp;|&nbsp; <b>Published</b> Dec 30, 2026</div>
       <div><b>Publisher</b> LINSK INC. (Jihye Nam) &nbsp;|&nbsp; <b>Editor</b> Jihye Nam &nbsp;|&nbsp; <b>Youth Protection Officer</b> Jihye Nam</div>
       <div><b>Office</b> 5F, Unit 502, 116 Dongcheon-ro, Busanjin-gu, Busan (47247) &nbsp;|&nbsp; <b>Tel</b> +82-70-8064-2632</div>
       <div><b>Inquiries &amp; Press</b> info@linsk.co.kr</div>`,
@@ -1118,6 +1123,84 @@ const ARTICLES = [
       body: [
         '“I first discovered Korea through K-POP. Once I visited as a traveler, I loved the scenery, the kindness of the people, and the culture—so I decided to come study here.”',
         'Favorite spots: Gwangan Bridge & Gijang / Major: International Trade / Interests: K-POP · Travel'
+      ]
+    }
+  },
+  {
+    id: 'news-08',
+    cat: '뉴스',
+    pink: true,
+    tone: 'blue',
+    tag: 'VISA · STEM',
+    img: '',
+    portrait: false,
+    date: '2026.12.30',
+    links: [
+      { labelKo: '법무부 보도자료 원문 ↗', labelEn: 'MOJ Press Release ↗', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795939' }
+    ],
+    ko: {
+      badge: '뉴스 · 비자·정착',
+      title: 'K-STAR 비자트랙(F-2-7S) 확대 첫해 체류 인원 309명 → 678명 증가',
+      excerpt: '법무부에 따르면 참여대학을 32개교로 확대한 첫해 비수도권 대학 출신이 60.9%를 차지했고, 취득자의 90.9%가 한국 장기 정착 의향을 밝혔습니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '법무부에 따르면 국내에서 양성한 이공계 외국인 우수인재의 정착을 지원하는 「K-STAR 비자트랙(F-2-7S)」의 국내 체류 인원이 2025년 309명에서 2026년 11월 말 678명으로 늘었다. 앞서 2023년 118명, 2024년 230명에서 꾸준히 증가한 수치다.',
+        '법무부 출입국·외국인정책본부는 올해 2월 기존 과학기술 특성화대학 5개교에만 적용하던 제도를 개편해 연구 역량이 우수한 일반대학 27개교를 추가, 총 32개교로 확대했다. 확대 이후 49개 국가 출신 363명이 F-2-7S 자격을 신규 취득했으며, 이 중 신규 참여 일반대학 출신이 288명(79.3%), 비수도권 대학 출신이 221명(60.9%)으로 나타났다. 지역별 발급 건수는 수도권 142건, 충청권 116건, 영남권 87건, 강원·제주 13건, 호남권 5건 순이다.',
+        '총장 추천을 받은 이공계 석·박사급 우수인재는 취업 전에도 거주자격(F-2)을 취득할 수 있으며, 영주자격 취득 소요기간이 통상 6년에서 3년으로 단축된다. 배우자 역시 거주자격 취득과 자유로운 취업이 가능하다.',
+        '올해 10월 21일부터 11월 18일까지 F-2-7S 취득자 175명을 대상으로 진행한 패널조사에서는 90.9%(159명)가 한국 장기 정착 의향이 있다고 답했고, 89.1%(156명)는 제도가 국내 취업 결정에 긍정적 영향을 미쳤다고 응답했다. 취업자 110명 가운데 108명(98.2%)이 국내에서 근무 중인 것으로 집계됐다. 다만 국내 취업자 108명(복수 응답) 중 75.0%(81명)는 한국어 서류 작성·면접 등 언어장벽을 주요 어려움으로 꼽았고, 가장 필요한 지원 정책으로는 이공계 특화 채용정보·채용박람회(74.1%), 한국어·직무역량 교육(62.0%)이 제시됐다. 전체 응답자의 62.9%(110명)는 향후 취업·창업 연계 프로그램이 필요하다고 답했다.',
+        '자료 제공 · 법무부 보도자료 (2026.12.30)'
+      ]
+    },
+    en: {
+      badge: 'News · Visa & Settlement',
+      title: 'K-STAR Visa Track (F-2-7S) Holders More Than Double to 678 in First Year of Expansion',
+      excerpt: 'According to the Ministry of Justice, non-capital universities accounted for 60.9% of newly approved graduates across 32 participating schools, and 90.9% intend to settle long term in Korea.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        'According to the Ministry of Justice, the number of foreign science and engineering talent staying in Korea under the K-STAR Visa Track (F-2-7S) rose from 309 in 2025 to 678 as of the end of November 2026, up from 118 in 2023 and 230 in 2024.',
+        'In February 2026, the Korea Immigration Service expanded the program from 5 science-and-technology specialized universities to 32 universities in total by adding 27 general universities. Since the expansion, 363 graduates from 49 countries newly received F-2-7S status. Graduates from the newly added general universities accounted for 288 (79.3%), and those from non-Seoul metropolitan universities totaled 221 (60.9%). By region, approvals numbered 142 in the Seoul metropolitan area, 116 in Chungcheong, 87 in Yeongnam (including Busan/Gyeongsang), 13 in Gangwon and Jeju, and 5 in Honam.',
+        'Eligible STEM master’s and doctoral graduates recommended by university presidents can obtain F-2 residency status even before securing employment, shorten the permanent residency track from 6 years to 3 years, and bring spouses with full work eligibility.',
+        'In a panel survey of 175 F-2-7S holders conducted from Oct 21 to Nov 18, 2026, 90.9% (159 respondents) expressed intent to settle long term in Korea, 89.1% (156) said the program positively influenced their decision to work in Korea, and 108 of 110 employed respondents (98.2%) were working domestically. Among those 108 workers (multiple responses), 75.0% (81) cited language barriers in Korean job applications and interviews, while top support needs were STEM-tailored hiring info and job fairs (74.1%) and Korean-language and job-skills training (62.0%). Overall, 62.9% (110) requested employment-to-startup linkage programs.',
+        'Source · Ministry of Justice Press Release (Dec 30, 2026)'
+      ]
+    }
+  },
+  {
+    id: 'news-09',
+    cat: '뉴스',
+    pink: true,
+    tone: 'blue',
+    tag: 'VISA · POLICY',
+    img: '',
+    portrait: false,
+    date: '2026.12.30',
+    links: [
+      { labelKo: '법무부 보도자료 원문 ↗', labelEn: 'MOJ Press Release ↗', url: 'https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796061' }
+    ],
+    ko: {
+      badge: '뉴스 · 비자·정책',
+      title: '법무부, 2027년 ‘광역형 비자’ 정식 시행 및 D-2→E-7 전환 경로 신설 계획',
+      excerpt: '이공계 유학생이 졸업 후 제조업 등 인력 부족 분야에 숙련기능인력으로 취업하는 전환 경로 신설과 함께 1345·온라인 심사 인력을 보강합니다.',
+      author: 'LINSK GLOBAL 편집국',
+      body: [
+        '법무부에 따르면 2026년 12월 30일 열린 비자정책 설명회에서 유학부터 지역 취업·정착까지 연계하는 단계별 비자제도 개선 방향이 발표됐다.',
+        '우선 입국 시 유학 목적 검증을 강화하고, 재학 중 시간제 취업 허가 기준은 한국어 능력 및 학업 성적과 연계해 간소화할 방침이다. 특히 국내 대학을 졸업하고 한국어 능력·학업 성적 등 일정 요건을 갖춘 이공계 유학생이 제조업 등 인력 부족 분야에서 숙련기능인력으로 일할 수 있도록 유학(D-2)에서 특정활동(E-7)으로 체류자격을 전환하는 경로를 신설할 계획이다. 다만 해당 전환 경로의 구체적 시행 시점과 세부 요건은 아직 확정·발표되지 않았다.',
+        '지역기반 비자 제도와 관련해서는 2027년 인구감소지역 재지정 결과를 반영해 ‘지역특화형 비자’ 사업을 확대하고, ‘광역형 비자’ 사업을 정식으로 시행할 예정이다.',
+        '출입국·체류 민원 처리 여건도 보강된다. 2027년에는 1345 외국인종합안내센터에 다국어 상담원 9명, 온라인체류·사증민원센터에 심사인력 13명을 각각 추가 배치해 전화상담 대기시간과 온라인 체류·전자비자 처리기간을 단축할 계획이다.',
+        '자료 제공 · 법무부 보도자료 (2026.12.30)'
+      ]
+    },
+    en: {
+      badge: 'News · Visa & Policy',
+      title: 'MOJ Plans Formal Launch of Regional-Wide Visa and New D-2 to E-7 Pathway in 2027',
+      excerpt: 'The Ministry of Justice outlined plans to create a D-2 to E-7 skilled-worker pathway for STEM graduates, formalize the regional-wide visa program, and add 22 immigration service staff in 2027.',
+      author: 'LINSK GLOBAL Editorial Desk',
+      body: [
+        'According to the Ministry of Justice, a visa policy briefing held on Dec 30, 2026 outlined step-by-step reforms linking international study to regional employment and long-term settlement.',
+        'Under the plan, entry screening of study intent will be strengthened while part-time work permit rules will be simplified by linking them to Korean proficiency and academic grades. Notably, the ministry plans to create a new status-change pathway allowing STEM graduates from Korean universities who meet Korean-language and academic criteria to transition from Student (D-2) to Skilled Work (E-7) status in labor-shortage industries such as manufacturing. Specific launch dates and detailed eligibility thresholds have not yet been finalized.',
+        'For regional visa programs, the ministry intends to expand the Region-Specialized Visa in line with the 2027 redesignation of population-declining areas and formally launch the Regional-Wide Visa program.',
+        'To reduce administrative delays, the ministry also plans in 2027 to add 9 multilingual counselors to the 1345 Immigration Contact Center and 13 screening officers to the Online Stay and Visa Center.',
+        'Source · Ministry of Justice Press Release (Dec 30, 2026)'
       ]
     }
   },
